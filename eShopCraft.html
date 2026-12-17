@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eShop Craft</title>
+<style>
+:root{--navy:#142b43;--blue:#286b9b;--bg:#f2f5f8;--ink:#1d2c3a;--muted:#718096;--line:#e2e8ef;--green:#168452;--amber:#a66c12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:1100px;margin:auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}.top{background:var(--navy);color:white;padding:17px 24px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:23px;font-weight:800;letter-spacing:.3px}.logo small{display:block;font-size:10px;font-weight:500;color:#b9cbd9;letter-spacing:1.5px;margin-top:2px}.topright{font-size:12px;color:#d4e0e9}.main{padding:26px;flex:1}.screen{display:none}.screen.active{display:block}.login{max-width:430px;margin:8vh auto;background:white;padding:34px;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #19334c0d}.brandicon{font-size:45px;text-align:center}.login h1{text-align:center;margin:8px 0 4px;font-size:30px}.muted{text-align:center;color:var(--muted);font-size:14px;margin:0 0 25px}.field{margin:15px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid #d9e1e8;border-radius:9px;background:white;font-size:16px}.field textarea{min-height:100px;resize:vertical}.btn{border:1px solid var(--line);background:white;padding:12px 16px;border-radius:9px;font-weight:700;color:var(--ink)}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.full{width:100%}.btn.big{padding:17px;font-size:17px}.error{color:#b83228;font-size:13px;margin-top:10px}.hint{background:#f1f6fa;border-radius:8px;padding:10px 12px;font-size:12px;color:#617487;margin-top:15px}
+h1{font-size:27px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px;margin-bottom:22px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;margin-bottom:17px;box-shadow:0 4px 15px #19334c08}.card h2,.card h3{margin:0 0 13px}.safetytext{line-height:1.65;font-size:16px;background:#f6f8fa;padding:18px;border-radius:10px}.checkrow{display:flex;align-items:flex-start;gap:11px;margin:18px 0;font-size:15px;line-height:1.45}.checkrow input{width:21px;height:21px;flex-shrink:0}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#e3f4eb;color:#18744a;font-size:11px;font-weight:800}.loco{font-size:39px;font-weight:850;letter-spacing:-1px;margin:8px 0 2px}.pit{font-size:18px;font-weight:700;color:#526577}.instruction{font-size:15px;line-height:1.55}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.action{border:1px solid var(--line);background:white;border-radius:13px;padding:20px;text-align:left;min-height:112px;color:var(--ink)}.action:hover{border-color:#9abbd3;background:#fbfdff}.action .ico{font-size:26px;display:block;margin-bottom:12px}.action strong{font-size:16px}.action small{display:block;color:var(--muted);margin-top:5px}.tabs{display:flex;gap:6px;padding:10px 14px;background:white;border-top:1px solid var(--line);position:sticky;bottom:0}.tabs button{flex:1;border:0;background:transparent;color:#627487;padding:9px 3px;border-radius:9px;font-size:12px;font-weight:700}.tabs button.active{background:#eaf2f8;color:var(--navy)}.tabs span{display:block;font-size:20px;margin-bottom:4px}.message{padding:13px;border-radius:12px;background:#eef3f7;margin:10px 0;max-width:88%;font-size:14px;line-height:1.5}.message.mine{margin-left:auto;background:#e2f0fa}.message small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.compose{display:flex;gap:8px;margin-top:15px}.compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:12px}.statusopt{display:flex;gap:9px;align-items:center;border:1px solid var(--line);padding:13px;border-radius:9px;margin:9px 0}.statusopt input{width:19px;height:19px}.notice{font-size:12px;color:var(--muted);line-height:1.5}.back{margin-bottom:17px}.photo{display:block;margin-top:12px}.photo input{width:100%}.photo-preview{max-width:100%;max-height:180px;display:none;margin-top:10px;border-radius:9px}.empty{color:var(--muted);text-align:center;padding:25px}
+@media(min-width:800px){.app{margin:24px auto;min-height:calc(100vh - 48px);border-radius:18px;overflow:hidden;box-shadow:0 10px 40px #10283c12}.main{padding:34px}.actions{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo">🚆 eShop<small>CRAFT WORKSPACE</small></div><div class="topright" id="topStatus">Employee access</div></header>
+<main class="main">
+<section id="login" class="screen active">
+ <div class="login"><div class="brandicon">🚆</div><h1>Welcome to eShop</h1><p class="muted">Sign in to view your shift</p>
+  <div class="field"><label>Employee ID</label><input id="employeeId" value="1024" inputmode="numeric" autocomplete="username"></div>
+  <div class="field"><label>PIN</label><input id="pin" type="password" value="1234" inputmode="numeric" maxlength="8" autocomplete="current-password"></div>
+  <button class="btn primary big full" onclick="login()">Log in</button><div id="loginError" class="error"></div>
+  <div class="hint">Demo access: Employee ID <b>1024</b> · PIN <b>1234</b></div>
+ </div>
+</section>
+<section id="safety" class="screen">
+ <div class="card" style="max-width:760px;margin:4vh auto">
+  <span class="tag" style="background:#fff2d9;color:#94620e">ACTION REQUIRED</span>
+  <h1 style="margin-top:14px">Safety briefing</h1><p class="sub">Published by Supervisor · Day Shift · Demo briefing</p>
+  <h2>Shop safety update</h2>
+  <div class="safetytext">Before starting your shift, review your work area and follow all applicable shop safety requirements. Wear required PPE, follow lockout and tagout procedures where applicable, and report unsafe conditions to your supervisor.</div>
+  <label class="checkrow"><input type="checkbox" id="ack"><span>I have read and understood this safety briefing.</span></label>
+  <button class="btn primary big full" id="ackBtn" disabled onclick="acknowledge()">Acknowledge and continue</button>
+  <p class="notice" style="margin-top:15px">Prototype acknowledgement only. Production safety records will require controlled briefing versions and auditable employee acknowledgements.</p>
+ </div>
+</section>
+<section id="home" class="screen">
+ <div class="hero"><div><h1 id="hello">Good morning</h1><div class="sub" id="shiftLine">Day Shift · Employee 1024</div></div><span class="tag">ON SHIFT</span></div>
+ <div class="card">
+  <div class="hero"><b style="font-size:12px;letter-spacing:1px;color:#718096">MY ASSIGNMENT</b><span class="tag">In progress</span></div>
+  <div class="loco">CN 8942</div><div class="pit">PIT 04</div><hr style="border:0;border-top:1px solid #e6ebef;margin:17px 0">
+  <h2 style="font-size:20px">Electrical inspection</h2><div class="sub" style="margin:0 0 8px">Supervisor instructions</div>
+  <div class="instruction">Complete the assigned inspection and report any defects discovered. Contact your supervisor if assistance is required.</div>
+ </div>
+ <h2 style="font-size:18px;margin:23px 0 13px">Quick actions</h2>
+ <div class="actions">
+  <button class="action" onclick="show('messages')"><span class="ico">💬</span><strong>Messages</strong><small id="unread">2 new messages</small></button>
+  <button class="action" onclick="show('defect')"><span class="ico">📷</span><strong>Report a problem</strong><small>Send a description and photo</small></button>
+  <button class="action" onclick="show('shift')"><span class="ico">◷</span><strong>My shift</strong><small>Update end-of-shift status</small></button>
+  <button class="action" onclick="show('info')"><span class="ico">📘</span><strong>Information</strong><small>Shop information</small></button>
+ </div>
+</section>
+<section id="messages" class="screen">
+ <button class="btn back" onclick="show('home')">← Back to home</button><h1>Messages</h1><p class="sub">Communication with your supervisor</p>
+ <div class="card" id="messageList"><div class="message">Please let me know if you find any defects during the inspection.<small>Supervisor · 9:30 AM</small></div><div class="message mine">Understood. I will report anything I find.<small>You · 9:36 AM</small></div></div>
+ <div class="compose"><input id="messageText" placeholder="Write a message…" onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn primary" onclick="sendMessage()">Send</button></div>
+</section>
+<section id="defect" class="screen">
+ <button class="btn back" onclick="show('home')">← Back to home</button><h1>Report a problem</h1><p class="sub">Your report will be linked to CN 8942 · Pit 04</p>
+ <div class="card"><div class="field"><label>Describe the problem</label><textarea id="defectText" placeholder="Describe what you found…"></textarea></div>
+ <div class="field photo"><label>Attach a photograph (optional)</label><input id="photoInput" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"><img id="photoPreview" class="photo-preview"></div>
+ <button class="btn primary big full" onclick="submitDefect()">Submit report</button></div>
+</section>
+<section id="shift" class="screen">
+ <button class="btn back" onclick="show('home')">← Back to home</button><h1>End of shift</h1><p class="sub">CN 8942 · Pit 04</p>
+ <div class="card"><h2 style="font-size:18px">Assignment status</h2>
+ <label class="statusopt"><input type="radio" name="workStatus" value="Completed"> Completed</label>
+ <label class="statusopt"><input type="radio" name="workStatus" value="Partially completed" checked> Partially completed</label>
+ <label class="statusopt"><input type="radio" name="workStatus" value="Waiting"> Waiting</label>
+ <div class="field"><label>Comments for supervisor (optional)</label><textarea id="shiftNotes" placeholder="Add a short note…"></textarea></div>
+ <button class="btn primary big full" onclick="submitShift()">Submit end-of-shift report</button></div>
+ <p class="notice">Previous shift history is not shown to crafts in this prototype. Supervisors will have access to historical reports.</p>
+</section>
+<section id="info" class="screen">
+ <button class="btn back" onclick="show('home')">← Back to home</button><h1>Information</h1><p class="sub">Basic shop information</p>
+ <div class="card"><h3>Supervisor</h3><p>Day Shift Supervisor</p><p class="notice">Technical procedures and work scopes are planned for a future version.</p></div>
+</section>
+<section id="done" class="screen">
+ <div class="card" style="max-width:620px;margin:7vh auto;text-align:center"><div style="font-size:48px">✓</div><h1 id="doneTitle">Submitted</h1><p id="doneText" class="sub">Your update has been saved in this demo.</p><button class="btn primary big full" onclick="logout()">Finish and log out</button></div>
+</section>
+</main>
+<nav class="tabs" id="tabs" style="display:none">
+ <button class="active" data-target="home" onclick="show('home')"><span>⌂</span>Home</button>
+ <button data-target="messages" onclick="show('messages')"><span>▤</span>Messages</button>
+ <button data-target="defect" onclick="show('defect')"><span>＋</span>Report</button>
+ <button data-target="shift" onclick="show('shift')"><span>◷</span>My shift</button>
+</nav>
+</div>
+<script>
+const $=id=>document.getElementById(id);let current="";let photoData="";
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");$("tabs").style.display=["home","messages","defect","shift","info"].includes(id)?"flex":"none";document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.target===id));}
+function login(){let id=$("employeeId").value.trim(),pin=$("pin").value;if(id!=="1024"||pin!=="1234"){$("loginError").textContent="Demo login: Employee ID 1024 and PIN 1234.";return}current=id;$("topStatus").textContent="Alex Morgan · Day Shift";$("hello").textContent="Good morning, Alex";$("shiftLine").textContent="Day Shift · Employee "+id;let done=localStorage.getItem("eshopCraftSafetyAck");show(done?"home":"safety");}
+$("ack").addEventListener("change",e=>$("ackBtn").disabled=!e.target.checked);
+function acknowledge(){localStorage.setItem("eshopCraftSafetyAck","yes");show("home")}
+function sendMessage(){let input=$("messageText"),v=input.value.trim();if(!v)return;let d=document.createElement("div");d.className="message mine";d.textContent=v;let small=document.createElement("small");small.textContent="You · just now";d.appendChild(small);$("messageList").appendChild(d);input.value="";d.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{$("photoPreview").src=r.result;$("photoPreview").style.display="block";photoData=r.result};r.readAsDataURL(f)}
+function finish(title,text){$("doneTitle").textContent=title;$("doneText").textContent=text;show("done")}
+function submitDefect(){let v=$("defectText").value.trim();if(!v){alert("Please describe the problem first.");return}let reports=JSON.parse(localStorage.getItem("eshopCraftReports")||"[]");reports.push({locomotive:"CN 8942",description:v,photo:photoData,created:new Date().toISOString()});localStorage.setItem("eshopCraftReports",JSON.stringify(reports));$("defectText").value="";$("photoInput").value="";$("photoPreview").style.display="none";photoData="";finish("Report submitted","Your defect report has been saved in this browser demo.");}
+function submitShift(){let status=document.querySelector('input[name="workStatus"]:checked')?.value||"Partially completed";let reports=JSON.parse(localStorage.getItem("eshopCraftShiftReports")||"[]");reports.push({status,notes:$("shiftNotes").value,locomotive:"CN 8942",created:new Date().toISOString()});localStorage.setItem("eshopCraftShiftReports",JSON.stringify(reports));finish("Shift report submitted","Status: "+status+". Your supervisor can review this report in the future connected version.");}
+function logout(){current="";$("pin").value="";$("loginError").textContent="";$("topStatus").textContent="Employee access";show("login");}
+</script>
+</body></html>
